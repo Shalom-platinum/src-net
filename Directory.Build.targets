@@ -1,0 +1,8 @@
+<Project>
+  <Target Name="ValidateCompanyPlaceholders" BeforeTargets="Build">
+    <Warning Condition="'$(AssemblyName)' != '' and '$(FailOnTemplatePlaceholders)' != 'true' and $([System.String]::Copy('$(AssemblyName)').StartsWith('Company.ProjectName'))"
+             Text="Template placeholder assembly names are still in use. Rename projects and namespaces after creating a new repository from this template." />
+    <Error Condition="'$(AssemblyName)' != '' and '$(FailOnTemplatePlaceholders)' == 'true' and $([System.String]::Copy('$(AssemblyName)').StartsWith('Company.ProjectName'))"
+           Text="FailOnTemplatePlaceholders=true and template placeholders are still present. Rename projects and namespaces before building." />
+  </Target>
+</Project>
